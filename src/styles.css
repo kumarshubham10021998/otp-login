@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 390px;
+  margin: auto;
+  padding: 24px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.otp-box {
+  display: flex;
+  gap: 10px;
+}
+
+.otp-box input {
+  text-align: center;
+  font-size: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  margin-bottom: 16px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.card h4 {
+  margin: 10px 0 4px;
+}
+
+.rating {
+  color: #ff6b6b;
+  font-size: 14px;
+}

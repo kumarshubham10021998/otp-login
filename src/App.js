@@ -1,25 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import MobileLogin from "./components/MobileLogin";
+import OtpVerify from "./components/OtpVerify";
+import Home from "./components/Home";
+import ProductDetail from "./components/ProductDetail";
+import "./styles.css"
+export default function App() {
+  const [step, setStep] = useState(1);
+  const [phone, setPhone] = useState("");
+  const [selected, setSelected] = useState(null);
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  if (step === 1)
+    return (
+      <MobileLogin
+        onNext={(mobile) => {
+          setPhone(mobile); // ✅ STORED HERE
+          setStep(2);
+        }}
+      />
+    );
+
+  if (step === 2)
+    return (
+      <OtpVerify
+        phone={phone} // ✅ PASSED HERE
+        onNext={() => setStep(3)}
+      />
+    );
+
+  if (step === 3)
+    return (
+      <Home
+        onSelect={(p) => {
+          setSelected(p);
+          setStep(4);
+        }}
+      />
+    );
+
+  if (step === 4) return <ProductDetail product={selected} />;
+
+  return null;
 }
-
-export default App;
